@@ -13,7 +13,7 @@
         <h1>
             Welcome to Sarra's To Do List
         </h1>
-        <form method="post" action="{{ url_for('add_a_task') }}"><!-- i can do {{url_for('add_a_task')}}-->
+        <form method="post" action="/add"><!-- i can do {{url_for('add_a_task')}}-->
         <input required type="text" name="task" placeholder="New task...">
         <button type="submit">Add</button>
         </form>
