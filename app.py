@@ -37,9 +37,10 @@ def done_task(task_id):
             task["done"] = not task["done"]
             break
     return redirect(url_for("hello"))
-@app.route('/delete/<int:task_id>')#nzidoou nzirou l action ta3 delete 
+@app.route('/delete/<int:task_id>', methods=['POST'])
 def delete_task(task_id):
     global tasks
     tasks = [task for task in tasks if task["id"] != task_id]
+
     return redirect(url_for("hello"))
     
