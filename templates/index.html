@@ -13,12 +13,12 @@
         <h1>
             Welcome to Sarra's To Do List
         </h1>
-        <form method="post" action="/add">
+        <form method="post" action="{{ url_for('add_a_task') }}"><!-- i can do {{url_for('add_a_task')}}-->
         <input required type="text" name="task" placeholder="New task...">
         <button type="submit">Add</button>
         </form>
-        <ul>
-        {% for task in tasks %}
+        <ul><!-- we know flask first processes my html file with a tool called jinja, it looks for special markers to run them and replace them with actual content, bach my browser receives the final result -->
+        {% for task in tasks %}<!-- so here everything between for and end for will be repeated once per task-->
         <li class="{% if task.done %}done{% endif %} {% if task.pinned %}pinned{% endif %}">
             <span class="task-text">
             {% if task.pinned %}📌{% endif %}
@@ -26,6 +26,7 @@
         </span>
             <div class="actions">
                 <form method="post" action="{{ url_for('pin_task', task_id=task.id) }}">
+                    <!--takes the name of my function f python w tedi l id -->
                     <button type="submit">Pin</button>
                 </form>
                 <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}">
